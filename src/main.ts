@@ -235,22 +235,26 @@ export default class MiniCalendarPlugin extends Plugin {
   }
 
   private mountWidgets(): void {
-    const liveLeafContents = new Set(
-      Array.from(activeDocument.querySelectorAll<HTMLElement>('.workspace-leaf-content[data-type="file-explorer"]'))
-    );
+    const explorers = activeDocument.querySelectorAll<HTMLElement>('.workspace-leaf-content[data-type="file-explorer"]');
+    // Obsidian 1.16 wraps the file list in .view-content. Older versions put it directly in the leaf.
+    const liveLeafContents = new Set(Array.from(explorers).filter(leaf => leaf.querySelector(".nav-files-container")));
 
     for (const [leafContent, widget] of this.widgets) {
-      if (!liveLeafContents.has(leafContent) || !leafContent.isConnected) {
+      if (!liveLeafContents.has(leafContent)) {
         widget.destroy();
+        leafContent.removeClass("has-mini-calendar");
         this.widgets.delete(leafContent);
       }
     }
 
     for (const leafContent of liveLeafContents) {
-      if (this.widgets.has(leafContent)) continue;
-      const filesContainer = leafContent.querySelector<HTMLElement>(":scope > .nav-files-container");
-      if (!filesContainer) continue;
       leafContent.addClass("has-mini-calendar");
+      const widget = this.widgets.get(leafContent);
+      if (widget) {
+        // The sidebar can rebuild its children while keeping the same leaf.
+        if (widget.hostEl.parentElement !== leafContent) leafContent.appendChild(widget.hostEl);
+        continue;
+      }
       const host = leafContent.createDiv({ cls: "mini-calendar-host" });
       this.widgets.set(leafContent, new MiniCalendarWidget(host, this));
     }

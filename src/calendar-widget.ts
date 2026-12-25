@@ -10,7 +10,7 @@ export class MiniCalendarWidget {
   private refreshTimer: number | null = null;
 
   constructor(
-    private readonly hostEl: HTMLElement,
+    readonly hostEl: HTMLElement,
     private readonly plugin: MiniCalendarPlugin
   ) {
     this.render();
