@@ -21,6 +21,17 @@
   overflow: hidden;
 }
 
+/* Keep the calendar above the native drawer's touch area and bottom fade. */
+body.is-sidebar-web-view.has-native-chrome.is-phone:not(.is-android) .workspace-drawer .mini-calendar-host,
+body.has-native-chrome:is(.is-phone, .is-tablet) .workspace-drawer.is-docking .mini-calendar-host {
+  margin-bottom: calc(var(--native-toolbar-clearance, 76px) + var(--size-4-3, 12px));
+}
+
+/* Android's native bottom bar uses the system inset plus a fixed 72px toolbar. */
+body.is-sidebar-web-view.has-native-chrome.is-phone.is-android .workspace-drawer.has-native-bottom-bar .mini-calendar-host {
+  margin-bottom: calc(var(--safe-area-inset-bottom, 0px) + 72px + var(--size-4-3, 12px));
+}
+
 .mini-calendar {
   --mini-calendar-cell-height: 50px;
   --mini-calendar-day-gap: 4px;
