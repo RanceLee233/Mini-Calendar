@@ -52,15 +52,25 @@ test("识别未完成任务，不误判已完成任务", () => {
 test("计算今天在周表头中的列索引", () => {
   // 2026-06-25 是周四
   const thursday = new Date(2026, 5, 25);
-  assert.equal(getTodayWeekdayIndex(thursday, 1), 3); // 周一起始：周四是第 4 列
-  assert.equal(getTodayWeekdayIndex(thursday, 0), 4); // 周日起始：周四是第 5 列
+  assert.equal(getTodayWeekdayIndex(thursday, getWeek(thursday, 1)), 3); // 周一起始：周四是第 4 列
+  assert.equal(getTodayWeekdayIndex(thursday, getWeek(thursday, 0)), 4); // 周日起始：周四是第 5 列
   // 周日本身：firstDay=monday 时应落在最后一列
   const sunday = new Date(2026, 5, 28);
-  assert.equal(getTodayWeekdayIndex(sunday, 1), 6);
-  assert.equal(getTodayWeekdayIndex(sunday, 0), 0);
+  assert.equal(getTodayWeekdayIndex(sunday, getWeek(sunday, 1)), 6);
+  assert.equal(getTodayWeekdayIndex(sunday, getWeek(sunday, 0)), 0);
   // 今天即 firstDay 那一天
   const monday = new Date(2026, 5, 22);
-  assert.equal(getTodayWeekdayIndex(monday, 1), 0);
+  assert.equal(getTodayWeekdayIndex(monday, getWeek(monday, 1)), 0);
+});
+
+test("只在可见的一周包含今天时高亮星期，跨年时也按本地日期判断", () => {
+  const today = new Date(2026, 0, 1, 23, 59);
+  for (const firstDay of [0, 1]) {
+    const currentWeek = getWeek(new Date(2025, 11, 31), firstDay);
+    assert.equal(getTodayWeekdayIndex(today, currentWeek), firstDay === 0 ? 4 : 3);
+    assert.equal(getTodayWeekdayIndex(today, getWeek(new Date(2025, 11, 25), firstDay)), -1);
+    assert.equal(getTodayWeekdayIndex(today, getWeek(new Date(2026, 0, 8), firstDay)), -1);
+  }
 });
 
 test("替换 Daily Notes 常用模板变量", () => {

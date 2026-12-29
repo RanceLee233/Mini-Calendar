@@ -71,7 +71,7 @@ Open Obsidian's built-in File explorer. The calendar appears at the bottom of th
 - **Confirm past and future notes:** Enabled by default. This never prompts for today's note or an existing note.
 - **Show week number:** Shows the ISO week number in the header. Disabled by default.
 - **Rainbow dates:** Gives the seven date cards low-saturation red, orange, yellow, green, cyan, blue, and violet backgrounds. Enabled by default.
-- **Highlight today's weekday:** Colors today's weekday label red in the header row for quick recognition. Disabled by default.
+- **Highlight today's weekday:** Colors today's weekday label red only when the current week is visible. Disabled by default.
 - **About:** Shows the author's GitHub profile and blog.
 
 ### Privacy and security
@@ -172,7 +172,7 @@ Mini Calendar 在 Obsidian 原生文件列表底部嵌入一个紧凑的单周�
 - **确认创建非当日日记：** 默认开启；今天和已有日记始终不会弹出确认。
 - **显示周号：** 在标题中显示 ISO 周号，默认关闭。
 - **彩虹日期：** 为七个日期卡片依次使用红、橙、黄、绿、青、蓝、紫背景，默认开启。
-- **高亮今天的星期：** 在表头将今天对应的星期文字标红，便于一眼定位当日，默认关闭。
+- **高亮今天的星期：** 仅在显示本周时将今天对应的星期文字标红，默认关闭。
 - **关于：** 查看作者的 GitHub 主页与个人博客。
 
 ### 隐私与安全
